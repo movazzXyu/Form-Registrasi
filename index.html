@@ -9,7 +9,7 @@
 body{background:#0f0f0f;color:#fff;padding-bottom:40px}
 .header{background:#000;display:flex;align-items:center;gap:14px;padding:18px 16px;border-bottom:2px solid #ff2d55}
 .logo{font-size:50px}
-.header h1{font-family:'Chakra Petch',sans-serif !important;font-size:29px;letter-spacing:1px}.header h1 span{color:#ff2d2d}
+.header h1{font-family:'Chakra Petch',sans-serif !important;font-size:33px;letter-spacing:1px}.header h1 span{color:#ff2d2d}
 .header p{font-size:8px;color:#aaa;letter-spacing:1px}
 .wrap{padding:16px;max-width:500px;margin:auto}
 .card{background:#1a1a22;border-radius:14px;padding:18px;border:1px solid #333}
@@ -30,7 +30,7 @@ td{padding:10px;border-bottom:1px solid #4b4b4b}
 </head>
 <body>
 <div class="header">
-<img src="https://i.ibb.co.com/Mx4BpSnS/IMG-20261128-WA0000.jpg" style="width:100px;height:100px;object-fit:cover;">
+<img src="https://i.ibb.co.com/Mx4BpSnS/IMG-20261128-WA0000.jpg" style="width:115px;height:115px;object-fit:cover;">
 <div><h1>MOVAZZ <span>CLUB</span></h1><p>FORM REGISTRATION - WORKER FARM</p></div>
 </div>
 
@@ -50,25 +50,51 @@ td{padding:10px;border-bottom:1px solid #4b4b4b}
 <button type="button" onclick="pilih(this,'GOLD')"> GOLD</button>
 </div>
 <input type="hidden" name="worker" id="workerVal" required>
-<button class="btn" type="submit">🚀 REGISTER NOW</button>
+<button class="btn" type="submit" id="btnSubmit">🚀 REGISTER NOW</button>
 </form>
 <a class="btn2" href="https://api.whatsapp.com/send?phone=6283186587710&text=Halo%20Admin%20MOVAZZ%2C%20mau%20daftar%20bro!" target="_blank">💬 ADMIN ON WHATSAPP</a>
 <p class="note" id="status">WELCOME TO MOVAZZ FARM CLUB</p>
 </div>
 
-
 <script>
 let wv='';
 function pilih(el,v){document.querySelectorAll('.worker button').forEach(b=>b.classList.remove('active'));el.classList.add('active');wv=v;document.getElementById('workerVal').value=v}
+
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-7xkIdAMnA3CnmvXY8NJXd_19uOv4RiMVgSgjdmwEc9YCldaf0XYjkI0dBuUp9R4J/exec";
+
 document.getElementById('f').addEventListener('submit',e=>{
 e.preventDefault();
 if(!wv){alert('Pilih WORKER dulu bro!');return}
 const d=new FormData(e.target);
-const msg=`Halo min, mau daftar nih:%0A%0ANICK: ${d.get('nick')}%0AID: ${d.get('id')}%0APOWER: ${d.get('power')}%0ANAMA: ${d.get('nama')}%0AWA: ${d.get('wa')}%0AWORKER: ${wv}`;
-document.getElementById('status').innerText='✅ Terkirim! Lanjut ke WA Admin ya bro...';
-window.open(`https://api.whatsapp.com/send?phone=6283186587710&text=${msg}`,'_blank');
-// Biar data juga masuk Sheets, tetap buka Google Form lu:
-setTimeout(()=>{window.open('https://docs.google.com/forms/d/e/1FAIpQLSckZEv5iaeHQ0DHS7p76ktTUi69K09mD0O7j98fMQz0cJWfMA/viewform','_blank')},800);
+document.getElementById('btnSubmit').innerText='MENGIRIM...';
+document.getElementById('btnSubmit').disabled=true;
+document.getElementById('status').innerText='Sedang mengirim ke Sheets...';
+
+fetch(SCRIPT_URL,{
+  method:"POST",
+  mode:"no-cors",
+  headers:{"Content-Type":"text/plain"},
+  body: JSON.stringify({
+    nick: d.get('nick'),
+    id: d.get('id'),
+    power: d.get('power'),
+    name: d.get('nama'),
+    whatsapp: d.get('wa'),
+    worker: wv
+  })
+}).then(()=>{
+  document.getElementById('status').innerText='✅ Berhasil Daftar! Cek Member List!';
+  alert('Berhasil Daftar Bro! Data udah masuk Sheets!');
+  document.getElementById('f').reset();
+  document.querySelectorAll('.worker button').forEach(b=>b.classList.remove('active'));
+  wv='';
+  document.getElementById('btnSubmit').innerText='🚀 REGISTER NOW';
+  document.getElementById('btnSubmit').disabled=false;
+}).catch(()=>{
+  alert('Gagal bro, coba lagi!');
+  document.getElementById('btnSubmit').innerText='🚀 REGISTER NOW';
+  document.getElementById('btnSubmit').disabled=false;
+});
 });
 </script>
 </body>
