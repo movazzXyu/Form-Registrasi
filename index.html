@@ -68,7 +68,7 @@ if(!wv){alert('Pilih WORKER dulu bro!');return}
 const d=new FormData(e.target);
 document.getElementById('btnSubmit').innerText='MENGIRIM...';
 document.getElementById('btnSubmit').disabled=true;
-document.getElementById('status').innerText='Sedang mengirim ke Sheets...';
+document.getElementById('status').innerText='Sedang mengirim ke CLUB...';
 
 fetch(SCRIPT_URL,{
   method:"POST",
@@ -83,8 +83,8 @@ fetch(SCRIPT_URL,{
     worker: wv
   })
 }).then(()=>{
-  document.getElementById('status').innerText='✅ Berhasil Daftar! Cek Member List!';
-  alert('Berhasil Daftar Bro! Data udah masuk Sheets!');
+  document.getElementById('status').innerText='Pendaftaran BERHASIL,Data akun kamu telah kami terima,hubungi admin untuk info lebih lanjut👍';
+  alert('Pendaftaran BERHASIL,Data akun kamu telah kami terima,hubungi admin untuk info lebih lanjut👍');
   document.getElementById('f').reset();
   document.querySelectorAll('.worker button').forEach(b=>b.classList.remove('active'));
   wv='';
